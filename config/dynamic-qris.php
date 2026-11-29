@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    'base_url' => env('DYNAMIC_QRIS_BASE_URL', 'https://qris.karuhundeveloper.com'),
+    'base_url' => env('DYNAMIC_QRIS_BASE_URL', 'https://kqris.web.id'),
     'api_key' => env('DYNAMIC_QRIS_API_KEY'),
     // HTTP timeout in seconds. Long polling automatically extends this default.
     'timeout' => (int) env('DYNAMIC_QRIS_TIMEOUT', 30),

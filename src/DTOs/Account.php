@@ -35,6 +35,16 @@ final readonly class Account extends ResponseData
 
     public int $qrisCreationFee;
 
+    public bool $subscriptionActive;
+
+    public ?string $subscriptionExpiresAt;
+
+    public int $subscriptionDaysRemaining;
+
+    public int $subscriptionPricePerDay;
+
+    public int $subscriptionPrice30d;
+
     public function __construct(array $data)
     {
         parent::__construct($data);
@@ -52,6 +62,11 @@ final readonly class Account extends ResponseData
         $this->isActive = (bool) ($data['is_active'] ?? false);
         $this->balance = (int) ($data['balance'] ?? 0);
         $this->qrisCreationFee = (int) ($data['qris_creation_fee'] ?? 0);
+        $this->subscriptionActive = (bool) ($data['subscription_active'] ?? false);
+        $this->subscriptionExpiresAt = isset($data['subscription_expires_at']) ? (string) $data['subscription_expires_at'] : null;
+        $this->subscriptionDaysRemaining = (int) ($data['subscription_days_remaining'] ?? 0);
+        $this->subscriptionPricePerDay = (int) ($data['subscription_price_per_day'] ?? 0);
+        $this->subscriptionPrice30d = (int) ($data['subscription_price_30d'] ?? 0);
     }
 
     public static function fromArray(array $data): self

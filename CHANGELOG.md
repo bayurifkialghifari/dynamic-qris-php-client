@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Change the default base URL to `https://kqris.web.id`.
+- Add subscription fields to `Account`: `subscriptionActive`, `subscriptionExpiresAt`, `subscriptionDaysRemaining`, `subscriptionPricePerDay`, and `subscriptionPrice30d`.
+- Release tags now publish a GitHub Release through CI; Packagist picks up the tag automatically.
+
 ## 0.3.0
 
 - Add `POST /v1/transaction` support via `TransactionModule` (`$client->transaction->create()`, `$client->transactions->create()`, and `DynamicQris::transaction()->create()`).

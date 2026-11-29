@@ -25,6 +25,12 @@ final class ClientTest extends TestCase
         $this->fake('account');
         $account = $this->client()->account()->get();
         $this->assertSame(10000, $account->balance);
+        $this->assertSame(0, $account->qrisCreationFee);
+        $this->assertTrue($account->subscriptionActive);
+        $this->assertSame('2026-12-28T16:59:59.000Z', $account->subscriptionExpiresAt);
+        $this->assertSame(30, $account->subscriptionDaysRemaining);
+        $this->assertSame(1000, $account->subscriptionPricePerDay);
+        $this->assertSame(20000, $account->subscriptionPrice30d);
         $this->assertSame('shopee:store', $account->providers[0]->providerSelector);
         $this->assertSame($this->fixture['account']['data'], $account->toArray());
         $this->assertSame($account->toArray(), json_decode(json_encode($account), true));

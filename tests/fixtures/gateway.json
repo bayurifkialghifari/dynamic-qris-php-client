@@ -33,7 +33,12 @@
       ],
       "is_active": true,
       "balance": 10000,
-      "qris_creation_fee": 100
+      "qris_creation_fee": 0,
+      "subscription_active": true,
+      "subscription_expires_at": "2026-12-28T16:59:59.000Z",
+      "subscription_days_remaining": 30,
+      "subscription_price_per_day": 1000,
+      "subscription_price_30d": 20000
     }
   },
   "qris": {

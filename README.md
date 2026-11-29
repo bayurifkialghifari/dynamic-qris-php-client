@@ -6,7 +6,7 @@
 
 Client Laravel modular untuk Dynamic QRIS Gateway dengan DTO request/response, facade, service provider, dan konfigurasi publish. Mendukung ShopeePay, GoPay, pemilihan akun provider, idempotency, mutasi, serta long-poll pembayaran.
 
-Untuk mulai menggunakan SDK, daftar melalui [website Karuhun QRIS](https://qris.karuhundeveloper.com/) atau langsung buka [bot Telegram @karuhunqris_bot](https://t.me/karuhunqris_bot) untuk mendapatkan API key merchant. Panduan endpoint tersedia di [dokumentasi API](https://qris.karuhundeveloper.com/reference#description/introduction).
+Untuk mulai menggunakan SDK, daftar melalui [website KQRIS](https://kqris.web.id/) atau langsung buka [bot Telegram @karuhunqris_bot](https://t.me/karuhunqris_bot) untuk mendapatkan API key merchant. Panduan endpoint tersedia di [dokumentasi API](https://kqris.web.id/reference#description/introduction).
 
 ## Instalasi
 
@@ -27,13 +27,13 @@ Service provider dan facade terdaftar lewat Laravel package discovery.
 ## Konfigurasi
 
 ```env
-DYNAMIC_QRIS_BASE_URL=https://qris.karuhundeveloper.com
+DYNAMIC_QRIS_BASE_URL=https://kqris.web.id
 DYNAMIC_QRIS_API_KEY=your-merchant-api-key
 DYNAMIC_QRIS_TIMEOUT=30
 DYNAMIC_QRIS_CONNECT_TIMEOUT=10
 ```
 
-Config berada di config/dynamic-qris.php. Base URL default adalah https://qris.karuhundeveloper.com. Timeout PHP memakai detik. base_url mendukung prefix reverse proxy.
+Config berada di config/dynamic-qris.php. Base URL default adalah https://kqris.web.id. Timeout PHP memakai detik. base_url mendukung prefix reverse proxy.
 
 ## Quick start dengan DTO
 
@@ -109,6 +109,8 @@ Modul dapat diakses lewat method ($client->qris()) atau properti ($client->qris)
 | webhook()->verifyDelivery(delId, seenDeliveries) | bool cek idempotency x-karuhun-delivery |
 
 Properti DTO menggunakan camelCase (qrisUrl, requestedAmount, providerSelector, totalAmount). Semua response DTO menyimpan raw serta menyediakan toArray() / JSON serialization untuk mengembalikan kontrak API asli. Metadata paid/status dan total_amount tetap tersimpan pada response yang relevan.
+
+Account juga menyertakan status langganan: subscriptionActive, subscriptionExpiresAt, subscriptionDaysRemaining, subscriptionPricePerDay, dan subscriptionPrice30d. Saat langganan aktif, qrisCreationFee bernilai 0.
 
 ## Webhooks
 
